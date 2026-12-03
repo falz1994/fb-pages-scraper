@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  Fixture con la estructura del Facebook móvil (m.facebook.com).
+  Es sintético a propósito: reproduce los selectores que usa fbscraper
+  (data-tracking-duration-id, span.f5, data-mcomponent=TextArea, img scontent)
+  sin datos de personas ni de páginas reales.
+
+  Casos incluidos:
+    * post 1  -> texto largo, 2 imágenes, fecha "24 nov 2025"
+    * post 2  -> texto corto, 1 imagen, fecha "3 dic 2025"
+    * post 3  -> fecha relativa "hace 2 h"
+    * post 4  -> SIN fecha (debe descartarse)
+    * post 5  -> SIN imagen (debe descartarse)
+    * wrapper -> contenedor padre con 2 fechas (debe descartarse)
+    * ruido   -> contadores y botones ("Me gusta", "12 comentarios")
+-->
+<html lang="es">
+<head><meta charset="utf-8"><title>Página de ejemplo</title></head>
+<body>
+<div id="root">
+
+  <!-- Contenedor padre: abarca varios posts, tiene 2 fechas -> se descarta -->
+  <div data-tracking-duration-id="wrapper" data-action-id="aid_wrapper">
+    <div class="bg-s10"><div class="bg-s8">
+      <span>Página de ejemplo</span><span class="f5">24 nov 2025</span>
+    </div></div>
+    <div data-mcomponent="TextArea" data-type="text">Texto que el contenedor padre arrastra de más.</div>
+    <img src="https://scontent.xx.fbcdn.net/v/t39.30808-6/99999_88888_n.jpg?oe=67000000">
+    <span class="f5">3 dic 2025</span>
+  </div>
+
+  <!-- post 1 -->
+  <div data-tracking-duration-id="p1" data-action-id="aid_p1">
+    <div class="bg-s10"><div class="bg-s8">
+      <span class="f1">Página de ejemplo</span>
+      <span class="f5">24 nov 2025</span>
+    </div></div>
+    <div class="bg-s4 displayed" data-action-id="aid_p1">
+      <div data-mcomponent="TextArea" data-type="text">
+        Llegaron las laptops nuevas. Ryzen 5, 16 GB de RAM y SSD de 512 GB.
+        Precio especial por tiempo limitado.
+      </div>
+      <img src="https://scontent.xx.fbcdn.net/v/t39.30808-6/11111_22222_n.jpg?stp=dst-jpg&amp;oe=67000000">
+      <img src="https://scontent.xx.fbcdn.net/v/t39.30808-6/11111_33333_n.jpg?stp=dst-jpg&amp;oe=67000000">
+    </div>
+    <div class="bg-s11">
+      <div data-mcomponent="TextArea" data-type="text">12 comentarios</div>
+      <div role="button">Me gusta</div>
+      <div role="button">Comentar</div>
+      <div role="button">Compartir</div>
+    </div>
+  </div>
+
+  <!-- post 2 -->
+  <div data-tracking-duration-id="p2" data-action-id="aid_p2">
+    <div class="bg-s10"><div class="bg-s8"><span class="f5">3 dic 2025</span></div></div>
+    <div data-mcomponent="TextArea" data-type="text">Precios nuevos disponibles.</div>
+    <img src="https://scontent.xx.fbcdn.net/v/t39.30808-6/44444_55555_n.jpg?oe=67000000">
+  </div>
+
+  <!-- post 3: fecha relativa -->
+  <div data-tracking-duration-id="p3" data-action-id="aid_p3">
+    <div class="bg-s10"><div class="bg-s8"><span class="f5">hace 2 h</span></div></div>
+    <div data-mcomponent="TextArea" data-type="text">
+      Promoción del día: accesorios con descuento.
+    </div>
+    <img src="https://scontent.xx.fbcdn.net/v/t39.30808-6/66666_77777_n.jpg?oe=67000000">
+  </div>
+
+  <!-- post 4: sin fecha -> descartado -->
+  <div data-tracking-duration-id="p4" data-action-id="aid_p4">
+    <div class="bg-s10"><div class="bg-s8"><span class="f1">Página de ejemplo</span></div></div>
+    <div data-mcomponent="TextArea" data-type="text">Publicación sin fecha reconocible.</div>
+    <img src="https://scontent.xx.fbcdn.net/v/t39.30808-6/12121_13131_n.jpg?oe=67000000">
+  </div>
+
+  <!-- post 5: sin imagen -> descartado -->
+  <div data-tracking-duration-id="p5" data-action-id="aid_p5">
+    <div class="bg-s10"><div class="bg-s8"><span class="f5">1 dic 2025</span></div></div>
+    <div data-mcomponent="TextArea" data-type="text">Estado de texto sin imagen adjunta.</div>
+  </div>
+
+</div>
+</body>
+</html>

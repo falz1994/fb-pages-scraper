@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  Fixture de la grilla de Marketplace en el layout actual: el objeto del aviso
+  viene embebido en un bloque script JSON (título, precio,
+  creation_time, ubicación, estado). Datos inventados.
+-->
+<html lang="es">
+<head><meta charset="utf-8"><title>Marketplace | Facebook</title></head>
+<body>
+<div id="mount">
+  <script type="application/json" data-sjs="1">
+{
+ "require": [
+  [
+   "ScheduledServerJS",
+   "handle",
+   null,
+   [
+    {
+     "__bbox": {
+      "result": {
+       "data": {
+        "marketplace_search": {
+         "feed_units": {
+          "edges": [
+           {
+            "node": {
+             "listing": {
+              "id": "1111111111111111",
+              "marketplace_listing_title": "Toyota Hilux 2019 4x4",
+              "listing_price": {
+               "formatted_amount": "US$12,500",
+               "amount": "12500.00",
+               "currency": "USD"
+              },
+              "creation_time": 1796000000,
+              "location": {
+               "reverse_geocode": {
+                "city": "Ciudad Uno"
+               }
+              },
+              "is_live": true,
+              "is_sold": false
+             }
+            }
+           },
+           {
+            "node": {
+             "listing": {
+              "id": "2222222222222222",
+              "marketplace_listing_title": "Nissan Frontier 2015",
+              "listing_price": {
+               "formatted_amount": "C$320,000",
+               "amount": "320000.00",
+               "currency": "NIO"
+              },
+              "creation_time": 1795000000,
+              "location": {
+               "reverse_geocode": {
+                "city": "Ciudad Dos"
+               }
+              },
+              "is_live": true,
+              "is_sold": true
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  ]
+ ]
+}
+  </script>
+
+  <a href="/marketplace/item/1111111111111111/?ref=category_feed">Toyota Hilux 2019 4x4</a>
+  <a href="/marketplace/item/2222222222222222/?ref=category_feed">Nissan Frontier 2015</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Lista de páginas de Facebook a scrapear.
+#
+# Formato:
+#   - una URL por línea
+#   - las líneas que empiezan con # se ignoran
+#   - el nombre visible es opcional: separalo con un TAB o con " | "
+#
+# Ejemplos (reemplazalos por tus páginas):
+https://www.facebook.com/nombre-de-la-pagina
+https://www.facebook.com/otra-pagina	Nombre visible
+https://www.facebook.com/tercera-pagina | Tercera
+# https://www.facebook.com/pagina-desactivada

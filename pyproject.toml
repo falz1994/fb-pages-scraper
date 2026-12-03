@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fb-pages-scraper"
+version = "1.0.0"
+description = "Extrae publicaciones de páginas de Facebook y avisos de Marketplace (headless, JSONL/CSV)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "fb-pages-scraper contributors" }]
+keywords = ["facebook", "scraper", "playwright", "crawler", "marketplace", "social-media"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "playwright>=1.40,<2",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.0",
+  "curl_cffi>=0.7",
+]
+
+[project.optional-dependencies]
+stealth = ["playwright-stealth>=1.0.6"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+fbscraper = "fbscraper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fbscraper*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

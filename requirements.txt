@@ -1,0 +1,11 @@
+# Núcleo (páginas)
+playwright>=1.40,<2
+beautifulsoup4>=4.12
+lxml>=5.0
+
+# Marketplace: imita la huella TLS de Chrome. Sin esto Facebook devuelve la
+# grilla vacía o 403 (hay fallback a urllib, pero no es fiable).
+curl_cffi>=0.7
+
+# Opcional, recomendado: endurece el navegador contra detección de bots.
+# playwright-stealth>=1.0.6

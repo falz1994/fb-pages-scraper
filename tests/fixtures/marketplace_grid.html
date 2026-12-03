@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  Fixture de la grilla de Facebook Marketplace: enlaces /marketplace/item/<id>
+  con su "creation_time" y una tarjeta repetida (el parser debe deduplicar).
+  Datos inventados.
+-->
+<html lang="es">
+<head><meta charset="utf-8"><title>Marketplace | Facebook</title></head>
+<body>
+<div id="marketplace">
+
+  <div class="card">
+    <a href="https://www.facebook.com/marketplace/item/1111111111111111/?ref=search">
+      <img src="https://scontent.xx.fbcdn.net/v/t39.84726-6/aaa_n.jpg">
+      <span>Toyota Hilux 2019</span>
+    </a>
+    <script type="application/json">{"creation_time":1796000000,"price":"US$12,500"}</script>
+  </div>
+
+  <div class="card">
+    <a href="https://www.facebook.com/marketplace/item/2222222222222222/">
+      <span>Nissan Frontier 2015</span>
+    </a>
+    <script type="application/json">{"creation_time":1795000000}</script>
+  </div>
+
+  <div class="card">
+    <a href="https://www.facebook.com/marketplace/item/3333333333333333/">
+      <span>Moto Bajaj 2021</span>
+    </a>
+  </div>
+
+  <!-- tarjeta repetida: no debe aparecer dos veces -->
+  <div class="card">
+    <a href="https://www.facebook.com/marketplace/item/1111111111111111/">
+      <span>Toyota Hilux 2019</span>
+    </a>
+  </div>
+
+  <!-- enlace que no es de un aviso -->
+  <a href="https://www.facebook.com/marketplace/ciudad-uno/vehicles">Ver todo</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# --- secretos y datos propios: NUNCA subir ---
+.env
+.env.*
+cookies.txt
+cookies*.txt
+*.pem
+*.key
+# tu configuración real y tu lista de páginas (pueden tener datos de clientes)
+config.toml
+config.json
+pages.txt
+
+# --- datos de las corridas ---
+data/
+*.jsonl
+*.csv
+*.log
+logs/
+chrome_profile/
+*.bak
+*.bak_*
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.python-version
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# --- sistema ---
+.DS_Store
+Thumbs.db

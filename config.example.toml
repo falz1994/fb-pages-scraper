@@ -1,0 +1,112 @@
+# =====================================================================
+#  fbscraper — configuración de ejemplo
+#  Copiá este archivo a config.toml y ajustá lo que necesites.
+#  Todos los valores son opcionales: los que no pongas usan el default.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#  Archivos y salida
+# ---------------------------------------------------------------------
+# Lista de páginas a scrapear (ver examples/pages.example.txt)
+pages_file = "pages.txt"
+
+# Cookies de sesión en formato Netscape (lo genera `python -m fbscraper login`).
+# NUNCA lo subas a git: está en .gitignore.
+cookies_file = "cookies.txt"
+
+# Carpeta donde se guardan posts.jsonl, posts.csv, run.log e imágenes.
+output_dir = "data"
+
+# Imágenes descargadas (por defecto output_dir/images).
+#images_dir = "data/images"
+
+# ---------------------------------------------------------------------
+#  Navegador
+# ---------------------------------------------------------------------
+# En un servidor dejalo en true; para depurar a ojo usá --headed.
+headless = true
+
+# Páginas en paralelo (cada una abre su propio Chromium: 2-3 es lo sano).
+workers = 2
+
+# Idioma con el que Facebook sirve la interfaz (es-ES trae las fechas en español).
+locale = "es-ES"
+
+# Zona horaria del navegador. Vacío = la del sistema.
+# Poné la tuya si el servidor está en otra zona:
+#   timezone = "America/Mexico_City"
+#   timezone = "America/Bogota"
+#   timezone = "Europe/Madrid"
+
+# Emulación móvil: es la que tiene el HTML más simple y estable.
+mobile = true
+
+navigation_timeout_ms = 60000
+page_wait_ms = 5000
+
+# playwright-stealth (opcional, se usa si está instalado).
+stealth = true
+
+# ---------------------------------------------------------------------
+#  Scraping
+# ---------------------------------------------------------------------
+# Tope de publicaciones a procesar por página.
+max_posts_per_page = 40
+
+# Scrolls extra antes de parsear. 0 = solo lo que vino en el primer HTML
+# (lo más estable). Subilo a 3-8 si necesitás publicaciones más viejas.
+max_scrolls = 0
+
+scroll_pause_ms = 1200
+
+# Pausa aleatoria entre páginas, en segundos (evita un ritmo de bot).
+delay_between_pages = [4.0, 9.0]
+
+# Largo mínimo del texto de una publicación. Facebook mete el nombre de la
+# página en el mismo bloque de texto: con 6-10 se filtran casi todos.
+min_text_length = 6
+
+# Guardar todas las imágenes del post (true) o solo la primera (false).
+keep_all_images = true
+
+# Bajar las imágenes a disco en la misma corrida (caducan a los pocos días).
+download_images = false
+
+# ---------------------------------------------------------------------
+#  Fotos de álbumes (fase opcional, best effort)
+# ---------------------------------------------------------------------
+with_photos = false
+max_photos_per_page = 60
+
+# ---------------------------------------------------------------------
+#  Sesión y red
+# ---------------------------------------------------------------------
+# Usar cookies.txt si existe.
+use_cookies = true
+
+# Proxy opcional (http://usuario:clave@host:puerto). También vale la
+# variable de entorno FB_PROXY.
+#proxy_enabled = true
+#proxy = "http://usuario:clave@host:puerto"
+
+# Log de la corrida (por defecto output_dir/run.log).
+#log_file = "data/run.log"
+
+# ---------------------------------------------------------------------
+#  Marketplace (no usa cookies: grilla y ficha son públicas)
+# ---------------------------------------------------------------------
+# Ciudades y búsquedas por defecto cuando no se pasan por CLI.
+# La ciudad es el slug como aparece en la URL de Marketplace
+# (https://www.facebook.com/marketplace/<ciudad>/vehicles).
+# Ojo: un slug ambiguo puede resolver a una ciudad homónima de otro país.
+#marketplace_cities = ["ciudad-uno", "ciudad-dos"]
+#marketplace_queries = ["toyota", "nissan", "moto"]
+
+# Categoría de Marketplace (vehicles, propertyrentals, …).
+marketplace_category = "vehicles"
+
+# Carpeta de salida (por defecto output_dir/marketplace).
+#marketplace_dir = "data/marketplace"
+
+# Timeout HTTP en segundos.
+#marketplace_timeout_s = 40
